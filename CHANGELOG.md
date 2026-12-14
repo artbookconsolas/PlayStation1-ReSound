@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0] - 2026-12-14
+
+### Añadido
+
+- Sección de problemas conocidos: chasquido (*pop*) en los parlantes al encender la consola.
+- Entrada en las preguntas frecuentes sobre el *pop* de arranque.
+
 ## [0.3.0] - 2026-12-13
 
 ### Cambiado

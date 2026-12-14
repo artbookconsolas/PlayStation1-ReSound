@@ -41,6 +41,7 @@ El objetivo es doble: devolver el sonido a consolas con el DAC quemado y mejorar
   - [Caso B: DAC bueno (mejora)](#caso-b-dac-bueno-mejora)
   - [Paso a paso](#paso-a-paso)
   - [Pruebas](#pruebas)
+- [Problemas conocidos](#problemas-conocidos)
 - [Fotos](#fotos)
 - [Estado del proyecto y Gerbers](#estado-del-proyecto-y-gerbers)
 - [Preguntas frecuentes](#preguntas-frecuentes)
@@ -306,6 +307,26 @@ Si el DAC funciona y solo buscas mejorar la etapa de audio, se puede dejar monta
 
 ---
 
+## Problemas conocidos
+
+| Síntoma | Cuándo ocurre | Estado |
+| :--- | :--- | :--- |
+| **POP** en los parlantes | Al encender la consola | Conocido; hasta ahora es lo único observado |
+
+Al prender la PS1 con la ReSound instalada se escucha un **pop** breve en los parlantes. No se ha reportado ningún otro problema: después del arranque el audio funciona con normalidad.
+
+> [!NOTE]
+> Un chasquido breve al encender es habitual en etapas de audio analógico, mientras se estabiliza la alimentación y empiezan a circular las señales. Por ahora no se ha determinado si ocurre igual en todas las revisiones de placa.
+
+### Qué hacer
+
+- Si solo suena el *pop* en el arranque y después el audio es normal, no se ha observado que requiera intervención.
+- Si el chasquido va acompañado de ruido continuo, distorsión o pérdida de audio, revisa las [pruebas](#pruebas) y las soldaduras.
+
+Si detectas otro comportamiento, abre un issue indicando modelo, revisión de placa y el momento en que ocurre.
+
+---
+
 ## Fotos
 
 ### La placa
@@ -359,6 +380,10 @@ No. La ReSound es un circuito de conversión basado en el PCM1781, sin firmware.
 ### ¿Puedo soldar L y R directamente al MultiAV?
 
 Sí. También puedes soldarlas a los puntos de audio indicados en el diagrama.
+
+### ¿Suena un POP al encender la consola?
+
+Sí, es un comportamiento conocido. Consulta [Problemas conocidos](#problemas-conocidos).
 
 ---
 
