@@ -137,14 +137,16 @@ Este último caso es el más engañoso, porque el DAC comparte alimentación con
 
 ### Diagnóstico: el riel de +5 V
 
-La prueba rápida que suele delatar un DAC quemado es medir el riel de **+5 V** con la consola encendida:
+La prueba rápida que suele delatar un DAC quemado es medir el riel de **+5 V** con la consola encendida.
+
+**Dónde medir:** en un punto de 5 V de la placa, usando masa de la consola como referencia. Un lugar práctico es el pad de alimentación del DAC original o un condensador de desacoplo cercano al riel de 5 V. Comprueba primero que estás midiendo el riel correcto (debe dar unos 5 V en una consola sana).
 
 | Medición | Interpretación |
 | :---: | :--- |
-| **≈ 5 V** | El DAC no está en corto, aunque puede estar degradado |
+| **≈ 5 V** | El riel no está siendo arrastrado por un corto, aunque el DAC puede estar degradado |
 | **≈ 2.5 V** | Hay algo arrastrando el riel; el DAC es el principal sospechoso |
 
-Si el riel está en unos 2.5 V, revisa la temperatura del DAC: si está muy caliente —hasta quemar al tacto— es el principal sospechoso.
+Si el riel está en unos 2.5 V, revisa también la temperatura del DAC: si está muy caliente —hasta quemar al tacto— refuerza la sospecha.
 
 > [!TIP]
 > La confirmación definitiva es retirar el DAC y volver a medir. Si el riel recupera los 5 V, el DAC estaba en corto.

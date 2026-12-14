@@ -10,6 +10,7 @@
 ### Cambiado
 
 - Aclarado dónde tomar las señales: referencia por pin del DAC original, pero soldando del lado de la fuente (SPU/CXD), con advertencia explícita para el caso de cortar SCK en el Caso B.
+- Diagnóstico de 5 V con punto de medición sugerido.
 - Recomendaciones de cableado para SCK/BCK (longitud corta, masa acompañando, resistencia serie cerca del origen si hace falta).
 ## [0.3.0] - 2026-12-13
 
