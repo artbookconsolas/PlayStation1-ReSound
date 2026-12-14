@@ -177,6 +177,15 @@ En ambos casos hay que retirar las **resistencias marcadas** en el diagrama.
 
 La ReSound no lleva firmware: es un circuito de conversión basado en el PCM1781.
 
+### Interfaz y nivel de salida
+
+La ReSound recibe las mismas señales que alimentaban al DAC original (**SCK, BCK, DATA, LRCK**), por eso puede conectarse a los puntos de la placa que llevan esas señales. El PCM1781 está configurado por hardware para trabajar con la interfaz de la PS1, sin firmware ni ajustes por software.
+
+La etapa de salida también cambia respecto al AK4309 original. Por eso el montaje no es solo “poner otro DAC”:
+
+- Hay que retirar las **resistencias marcadas** en los diagramas para adaptar el camino de señal a la ReSound.
+- El nivel de volumen puede no ser idéntico al de un AK4309 en buen estado. Si el nivel queda bajo/alto o aparece ruido, revísalo junto con las soldaduras y la toma de masa antes de asumir que es una falla de la placa.
+
 ---
 
 ## Cómo funciona
