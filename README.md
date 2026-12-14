@@ -229,16 +229,24 @@ Si has probado la ReSound en otra revisión, abre un issue indicando modelo, pla
 
 ### Conexionado
 
-| Señal | Pin del DAC original |
-| :---: | :---: |
-| **SCK** | 6 |
-| **BCK** | 8 |
-| **DATA** | 9 |
-| **LRCK** | 10 |
+| Señal | Pin del DAC original (referencia) | Función |
+| :---: | :---: | :--- |
+| **SCK** | 6 | Reloj del sistema |
+| **BCK** | 8 | Reloj de bit |
+| **DATA** | 9 | Datos de audio |
+| **LRCK** | 10 | Selección de canal (izq./der.) |
 
-Conecta cada señal al pad correspondiente de la ReSound. Además, la placa necesita **5 V** y **GND**: toma ambos de un punto estable de la consola (por ejemplo, los pads de alimentación del DAC original).
+El número de pin identifica la señal en el DAC original. **No significa que haya que soldar sobre el propio pin del chip**: toma cada señal en la pista o pad por donde llega esa señal al pin correspondiente, del **lado de la fuente** (SPU/CXD), como se ve en los diagramas y en las fotos de instalación.
+
+- **Caso A (DAC retirado):** puedes usar el pad/vía que queda del lado de la fuente, comprobando continuidad hasta el origen de la señal.
+- **Caso B (DAC montado):** suelda en el lado de la fuente y, si vas a cortar SCK para aislar el DAC original, haz el corte entre tu toma y el pin 6 del AK4309.
+
+Además, la placa necesita **5 V** y **GND**: toma ambos de un punto estable del riel de la consola (por ejemplo, los pads de alimentación del DAC original o un punto de 5 V ya verificado con multímetro).
 
 Las salidas **L** y **R** se sueldan a los puntos de audio indicados en el diagrama, o directamente a los pines de audio del conector **MultiAV**.
+
+> [!TIP]
+> Mantén los cables lo más cortos posible. SCK y BCK son señales de reloj: conviene usar cable fino, recorridos directos y, si el montaje queda lejos, acompañar las señales con masa o rutear SCK junto a GND. En instalaciones ruidosas puede ayudar una resistencia serie pequeña (por ejemplo, 22–100 Ω) cerca del origen de SCK.
 
 Es de buena practica retirar las resistencias al lado de los puntos R y L, aislan el circuito del DAC (o lo que queda).
 
@@ -272,11 +280,11 @@ Si el DAC funciona y solo buscas mejorar la etapa de audio, se puede dejar monta
 
 1. **Deja el DAC original** en la placa.
 2. **Retira las resistencias marcadas** en el diagrama.
-3. **Opcional:** si te preocupa el consumo, corta la pista de **SCK** que llega al pin 6 del DAC original. Sin reloj, el DAC orginal no convierte nada.
-4. **Cablea la ReSound** a las señales, alimentación y salidas L/R.
+3. **Cablea la ReSound** tomando SCK, BCK, DATA y LRCK desde el lado de la fuente (el lado que viene de la SPU/CXD), no desde el lado de salida analógica del DAC.
+4. **Opcional:** si te preocupa el consumo del DAC original, corta la pista de **SCK** entre el pin 6 del AK4309 y la fuente, pero **solo después** de haber tomado la señal para la ReSound. La ReSound debe quedar conectada al lado de la fuente; el DAC original debe quedar aislado.
 
 > [!WARNING]
-> Corta únicamente la pista que llega al pin 6 del DAC original. La ReSound debe seguir recibiendo SCK desde el lado de la fuente; si cortas la señal principal, la nueva placa tampoco funcionará.
+> No cortes la señal SCK antes de derivarla a la ReSound. El corte va entre la toma de la ReSound y el pin 6 del DAC original, para dejar al AK4309 sin reloj sin privar de reloj a la ReSound. Si cortas del lado equivocado, la ReSound tampoco recibirá SCK.
 
 ### Paso a paso
 

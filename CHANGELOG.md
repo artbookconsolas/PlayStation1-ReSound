@@ -7,6 +7,10 @@
 - Sección de problemas conocidos: chasquido (*pop*) en los parlantes al encender la consola.
 - Entrada en las preguntas frecuentes sobre el *pop* de arranque.
 
+### Cambiado
+
+- Aclarado dónde tomar las señales: referencia por pin del DAC original, pero soldando del lado de la fuente (SPU/CXD), con advertencia explícita para el caso de cortar SCK en el Caso B.
+- Recomendaciones de cableado para SCK/BCK (longitud corta, masa acompañando, resistencia serie cerca del origen si hace falta).
 ## [0.3.0] - 2026-12-13
 
 ### Cambiado
