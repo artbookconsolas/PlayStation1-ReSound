@@ -43,7 +43,7 @@ El objetivo es doble: devolver el sonido a consolas con el DAC quemado y mejorar
   - [Pruebas](#pruebas)
 - [Problemas conocidos](#problemas-conocidos)
 - [Fotos](#fotos)
-- [Estado del proyecto y Gerbers](#estado-del-proyecto-y-gerbers)
+- [Estado del proyecto](#estado-del-proyecto)
 - [Preguntas frecuentes](#preguntas-frecuentes)
 - [Créditos](#créditos)
 - [Aviso](#aviso)
@@ -62,7 +62,6 @@ El objetivo es doble: devolver el sonido a consolas con el DAC quemado y mejorar
 | **Alimentación** | 5 V y GND de la consola |
 | **Montaje** | Cableado a puntos de la placa base |
 | **Firmware** | No |
-| **Gerbers** | 🔒 No publicados |
 
 ### Lo que incluye este proyecto
 
@@ -70,11 +69,10 @@ El objetivo es doble: devolver el sonido a consolas con el DAC quemado y mejorar
 - Pinout de las revisiones PU-18 y PU-20.
 - Guía de instalación para DAC quemado y para DAC en buen estado.
 - Fotos del prototipo y de dos instalaciones reales.
-- Política de liberación de Gerbers.
 
 ### Lo que no incluye
 
-- Gerbers ni archivos de fabricación.
+- Archivos de fabricación.
 - BOM.
 - Esquemático.
 - Archivos de diseño del PCB.
@@ -165,12 +163,9 @@ El montaje depende del estado del DAC original:
 | Estado del DAC | Qué hacer |
 | :--- | :--- |
 | **Quemado** (riel bajo, muy caliente) | Retirarlo e instalar la ReSound |
-| **Bueno** (mejora) | Se puede dejar montado, Se corta señal SCK HACIA el DAC original (ni siquiera funcionara) o siguiendo la instalacion normal queda mudo |
+| **Bueno** (mejora) | Se puede dejar montado; hay que retirar las resistencias marcadas y, opcionalmente, cortar la SCK que va al DAC original para dejarlo inactivo |
 
-> [!NOTE]
-> Alguien podría tener los DAC 2 funcionando en simultaneo, refiriendo la salida del ReSound a otra salida.
-
-En ambos casos hay que retirar las **resistencias marcadas** en el diagrama.
+En ambos casos hay que retirar las **resistencias marcadas** en el diagrama. Es obligatorio: aíslan el circuito de audio del DAC original. Guárdalas si quieres poder revertir el mod; no se documentan aquí sus valores ni referencias, porque la PCB de la PS1 no las identifica con serigrafía.
 
 > [!NOTE]
 > La PCB original de la PS1 no trae una referencia serigrafiada para esas resistencias (no hay un `Rxx` que buscar). Están señaladas por posición en las fotos de [`Esquemas/`](Esquemas/): guíate por el diagrama, no por la serigrafía.
@@ -183,7 +178,7 @@ La ReSound recibe las mismas señales que alimentaban al DAC original (**SCK, BC
 
 La etapa de salida también cambia respecto al AK4309 original. Por eso el montaje no es solo “poner otro DAC”:
 
-- Hay que retirar las **resistencias marcadas** en los diagramas para adaptar el camino de señal a la ReSound.
+- Hay que retirar las **resistencias marcadas** en los diagramas para adaptar el camino de señal a la ReSound. No se omite este paso.
 - El nivel de volumen puede no ser idéntico al de un AK4309 en buen estado. Si el nivel queda bajo/alto o aparece ruido, revísalo junto con las soldaduras y la toma de masa antes de asumir que es una falla de la placa.
 
 ---
@@ -259,7 +254,8 @@ Las salidas **L** y **R** se sueldan a los puntos de audio indicados en el diagr
 > [!TIP]
 > Mantén los cables lo más cortos posible. SCK y BCK son señales de reloj: conviene usar cable fino, recorridos directos y, si el montaje queda lejos, acompañar las señales con masa o rutear SCK junto a GND. En instalaciones ruidosas puede ayudar una resistencia serie pequeña (por ejemplo, 22–100 Ω) cerca del origen de SCK.
 
-Es de buena practica retirar las resistencias al lado de los puntos R y L, aislan el circuito del DAC (o lo que queda).
+> [!IMPORTANT]
+> Retira las resistencias marcadas junto a los puntos L y R antes de probar la consola. Son las que aíslan el camino de audio del DAC original; si se dejan puestas, la señal queda mezclada o mal terminada. Guárdalas por si quieres revertir el mod.
 
 > [!CAUTION]
 > Antes de energizar, comprueba con el multímetro que no haya cortos entre 5 V, GND, SCK, BCK, DATA, LRCK, L y R.
@@ -292,7 +288,7 @@ Si el DAC funciona y solo buscas mejorar la etapa de audio, se puede dejar monta
 1. **Deja el DAC original** en la placa.
 2. **Retira las resistencias marcadas** en el diagrama.
 3. **Cablea la ReSound** tomando SCK, BCK, DATA y LRCK desde el lado de la fuente (el lado que viene de la SPU/CXD), no desde el lado de salida analógica del DAC.
-4. **Opcional:** si te preocupa el consumo del DAC original, corta la pista de **SCK** entre el pin 6 del AK4309 y la fuente, pero **solo después** de haber tomado la señal para la ReSound. La ReSound debe quedar conectada al lado de la fuente; el DAC original debe quedar aislado.
+4. **Opcional:** corta la pista de **SCK** entre la toma de la ReSound y el pin 6 del AK4309 para dejar al DAC original inactivo. Sin SCK, el AK4309 no convierte audio (queda mudo) y deja de consumir por esa actividad. Haz este corte solo después de haber tomado la señal para la ReSound; la ReSound debe quedar conectada al lado de la fuente.
 
 > [!WARNING]
 > No cortes la señal SCK antes de derivarla a la ReSound. El corte va entre la toma de la ReSound y el pin 6 del DAC original, para dejar al AK4309 sin reloj sin privar de reloj a la ReSound. Si cortas del lado equivocado, la ReSound tampoco recibirá SCK.
@@ -375,7 +371,7 @@ Si detectas otro comportamiento, abre un issue indicando modelo, revisión de pl
 
 ---
 
-## Estado del proyecto y Gerbers
+## Estado del proyecto
 
 | Etapa | Estado |
 | :--- | :--- |
@@ -393,7 +389,7 @@ Está probada en SCPH-550X (PU-18) y SCPH-700X (PU-20). En SCPH-5000 (PU-8) debe
 
 ### ¿Puedo dejar el DAC original montado?
 
-Sí, si está en buen estado. En ese caso hay que retirar las resistencias marcadas y, opcionalmente, cortar la pista de SCK del DAC original para reducir el consumo.
+Sí, si está en buen estado. En ese caso hay que retirar las resistencias marcadas. También puedes cortar la pista de SCK que va al DAC original (después de derivarla a la ReSound): sin ese reloj el AK4309 queda inactivo, no entrega audio y deja de consumir por esa actividad.
 
 ### ¿Y si el DAC está quemado?
 
@@ -426,4 +422,4 @@ Este es un proyecto personal de documentación técnica, **no afiliado a Sony**.
 
 La instalación implica modificar hardware original y conlleva riesgos. Verifica siempre la revisión de la placa, mide antes de soldar y trabaja con la consola desconectada. El autor no se hace responsable de daños derivados de una instalación incorrecta.
 
-Este repositorio no incluye Gerbers, BOM ni esquemático, y no tiene una licencia asociada: se publica únicamente como documentación de instalación.
+Este repositorio no incluye archivos de fabricación, BOM ni esquemático, y no tiene una licencia asociada: se publica únicamente como documentación de instalación.

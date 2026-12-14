@@ -13,6 +13,13 @@
 - Diagnóstico de 5 V con punto de medición sugerido.
 - Recomendaciones de cableado para SCK/BCK (longitud corta, masa acompañando, resistencia serie cerca del origen si hace falta).
 - Documentada la limitación del *pop* en V1 como hipótesis de transitorio de arranque y la mitigación prevista para V2 (retardo RC en MUTE).
+- Unificado el criterio de resistencias: su retiro es obligatorio en ambos casos; se deben guardar para revertir el mod.
+- Unificado el criterio de SCK en Caso B: cortar SCK deja al AK4309 inactivo (sin audio y sin consumo por esa actividad).
+
+### Eliminado
+
+- Referencias a política/liberación de Gerbers.
+- Nota ambigua sobre usar dos DAC en simultáneo.
 
 ## [0.3.0] - 2026-12-13
 
