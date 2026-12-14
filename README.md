@@ -330,19 +330,26 @@ Si el DAC funciona y solo buscas mejorar la etapa de audio, se puede dejar monta
 
 | Síntoma | Cuándo ocurre | Estado |
 | :--- | :--- | :--- |
-| **POP** en los parlantes | Al encender la consola | Conocido; hasta ahora es lo único observado |
+| **POP** en los parlantes | Al encender la consola | Limitación conocida de V1; sin otros problemas reportados |
 
-Al prender la PS1 con la ReSound instalada se escucha un **pop** breve en los parlantes. No se ha reportado ningún otro problema: después del arranque el audio funciona con normalidad.
+Al prender la PS1 con la ReSound instalada se escucha un **pop** breve en los parlantes. Después del arranque el audio funciona con normalidad y, hasta ahora, no se ha reportado ningún otro problema.
 
-> [!NOTE]
-> Un chasquido breve al encender es habitual en etapas de audio analógico, mientras se estabiliza la alimentación y empiezan a circular las señales. Por ahora no se ha determinado si ocurre igual en todas las revisiones de placa.
+### Causa probable
+
+La hipótesis actual es un transitorio de arranque: al energizarse la consola, la alimentación y las referencias del DAC se estabilizan antes de que la salida quede en un estado silencioso controlado. Todavía **no está confirmado** si el origen exacto es la rampa de referencia/salida (VCOM) del PCM1781, la secuencia de alimentación o la interacción con la etapa de salida.
+
+Para confirmarlo hace falta medir L/R en el arranque con osciloscopio y observar al mismo tiempo 5 V, las señales digitales y el estado de mute/reset.
+
+### Mitigación prevista
+
+Para una revisión V2 se contempla un retardo RC sobre el control de **MUTE** del PCM1781, de forma que la salida permanezca silenciada hasta que la alimentación y la referencia estén estables. Esta mitigación está planteada, pero no implementada ni validada en esta versión.
 
 ### Qué hacer
 
 - Si solo suena el *pop* en el arranque y después el audio es normal, no se ha observado que requiera intervención.
-- Si el chasquido va acompañado de ruido continuo, distorsión o pérdida de audio, revisa las [pruebas](#pruebas) y las soldaduras.
+- Si el chasquido va acompañado de ruido continuo, distorsión o pérdida de audio, revisa las [pruebas](#pruebas), las soldaduras y la longitud/ruteo de los cables de señal.
 
-Si detectas otro comportamiento, abre un issue indicando modelo, revisión de placa y el momento en que ocurre.
+Si detectas otro comportamiento, abre un issue indicando modelo, revisión de placa, el momento exacto en que ocurre y, si puedes, una captura o medición del arranque.
 
 ---
 
@@ -402,7 +409,7 @@ Sí. También puedes soldarlas a los puntos de audio indicados en el diagrama.
 
 ### ¿Suena un POP al encender la consola?
 
-Sí, es un comportamiento conocido. Consulta [Problemas conocidos](#problemas-conocidos).
+Sí. Es una limitación conocida de la V1: se oye un chasquido breve al encender y luego el audio queda normal. La causa exacta todavía no está confirmada; la mitigación prevista para V2 es un retardo RC en MUTE. Consulta [Problemas conocidos](#problemas-conocidos).
 
 ---
 
