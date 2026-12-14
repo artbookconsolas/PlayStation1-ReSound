@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/plataforma-PlayStation%201-c8102e?style=flat-square" alt="Plataforma: PlayStation 1">
-  <img src="https://img.shields.io/badge/placas-PU--8%20%7C%20PU--18%20%7C%20PU--20-1f6feb?style=flat-square" alt="Placas: PU-8, PU-18 y PU-20">
+  <img src="https://img.shields.io/badge/placas%20probadas-PU--18%20%7C%20PU--20-1f6feb?style=flat-square" alt="Placas probadas: PU-18 y PU-20">
   <img src="https://img.shields.io/badge/DAC-PCM1781-2ea44f?style=flat-square" alt="DAC: PCM1781">
 </p>
 
@@ -54,7 +54,7 @@ El objetivo es doble: devolver el sonido a consolas con el DAC quemado y mejorar
 
 | Dato | Detalle |
 | :--- | :--- |
-| **Consola objetivo** | PlayStation 1 Fat (PU-18 y PU-20 probadas; PU-8 teórica) |
+| **Consola objetivo** | PlayStation 1 (probada en PU-18 y PU-20) |
 | **DAC original** | AK4309AVM (PU-18) · AK4309BM (PU-20) |
 | **DAC de reemplazo** | PCM1781 de Texas Instruments |
 | **Señales** | SCK, BCK, DATA y LRCK |
@@ -165,10 +165,10 @@ El montaje depende del estado del DAC original:
 | **Quemado** (riel bajo, muy caliente) | Retirarlo e instalar la ReSound |
 | **Bueno** (mejora) | Se puede dejar montado; hay que retirar las resistencias marcadas y, opcionalmente, cortar la SCK que va al DAC original para dejarlo inactivo |
 
-En ambos casos hay que retirar las **resistencias marcadas** en el diagrama. Es obligatorio: aíslan el circuito de audio del DAC original. Guárdalas si quieres poder revertir el mod; no se documentan aquí sus valores ni referencias, porque la PCB de la PS1 no las identifica con serigrafía.
+En ambos casos hay que retirar las **resistencias marcadas** en el diagrama. Es obligatorio: aíslan el camino de audio del DAC original. Guárdalas si quieres poder revertir el mod.
 
 > [!NOTE]
-> La PCB original de la PS1 no trae una referencia serigrafiada para esas resistencias (no hay un `Rxx` que buscar). Están señaladas por posición en las fotos de [`Esquemas/`](Esquemas/): guíate por el diagrama, no por la serigrafía.
+> La PCB original de la PS1 no trae una referencia serigrafiada para esas resistencias (no hay un `Rxx` que buscar). Están señaladas por posición en las fotos de [`Esquemas/`](Esquemas/): guíate por el diagrama, no por la serigrafía. No se documentan aquí sus valores.
 
 La ReSound no lleva firmware: es un circuito de conversión basado en el PCM1781.
 
@@ -176,10 +176,7 @@ La ReSound no lleva firmware: es un circuito de conversión basado en el PCM1781
 
 La ReSound recibe las mismas señales que alimentaban al DAC original (**SCK, BCK, DATA, LRCK**), por eso puede conectarse a los puntos de la placa que llevan esas señales. El PCM1781 está configurado por hardware para trabajar con la interfaz de la PS1, sin firmware ni ajustes por software.
 
-La etapa de salida también cambia respecto al AK4309 original. Por eso el montaje no es solo “poner otro DAC”:
-
-- Hay que retirar las **resistencias marcadas** en los diagramas para adaptar el camino de señal a la ReSound. No se omite este paso.
-- El nivel de volumen puede no ser idéntico al de un AK4309 en buen estado. Si el nivel queda bajo/alto o aparece ruido, revísalo junto con las soldaduras y la toma de masa antes de asumir que es una falla de la placa.
+La etapa de salida también cambia respecto al AK4309 original. Por eso el montaje no es solo “poner otro DAC”: además de cablear las señales, hay que retirar las resistencias marcadas para adaptar el camino de señal. El nivel de volumen puede no ser idéntico al de un AK4309 en buen estado; si queda bajo/alto o aparece ruido, revisa soldaduras y masa antes de asumir que es una falla de la placa.
 
 ---
 
@@ -195,7 +192,7 @@ El DAC original recibe cuatro señales de la SPU. La ReSound toma esas mismas se
 | **10** | LRCK | Reloj de palabra (izquierda/derecha) |
 
 > [!IMPORTANT]
-> El pinout es idéntico en el **AK4309AVM** (PU-18) y el **AK4309BM** (PU-20). Lo que cambia es el tamaño del encapsulado.
+> El pinout usado aquí es el mismo en **AK4309AVM** (PU-18) y **AK4309BM** (PU-20); lo que cambia es el encapsulado. Referencia: [datasheet del AK4309BM (Asahi Kasei/AKM)](https://www.alldatasheet.com/datasheet-pdf/view/54935/AKM/AK4309.html). Para el AK4309AVM no se localizó una hoja de datos pública, pero el mapeo de señales se comprobó contra el pinout del CXD de la placa, que es el mismo en PU-18 y PU-20.
 
 ---
 
@@ -203,17 +200,17 @@ El DAC original recibe cuatro señales de la SPU. La ReSound toma esas mismas se
 
 | Modelo | Placa | DAC original | Estado |
 | :--- | :---: | :---: | :--- |
-| SCPH-100X | PU-7 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
-| SCPH-3000 | PU-7 o PU-8 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
-| SCPH-3500 | PU-8 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
-| SCPH-5000 | PU-8 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
+| SCPH-100X | PU-7 | Por confirmar | ⚪ Sin verificar |
+| SCPH-3000 | PU-7 o PU-8 | Por confirmar | ⚪ Sin verificar |
+| SCPH-3500 | PU-8 | Por confirmar | ⚪ Sin verificar |
+| SCPH-5000 | PU-8 | Por confirmar | ⚪ Sin verificar |
 | SCPH-550X | PU-18 | AK4309AVM | ✅ Probado |
 | SCPH-700X | PU-20 | AK4309BM | ✅ Probado |
-| SCPH-750X | PU-22 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
-| SCPH-900X | PU-23 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
-| SCPH-10X | PM-41 o PM-41(2) | Por confirmar | 🟡 Teóricamente compatible, sin probar |
+| SCPH-750X | PU-22 | Por confirmar | ⚪ Sin verificar |
+| SCPH-900X | PU-23 | Por confirmar | ⚪ Sin verificar |
+| SCPH-10X | PM-41 o PM-41(2) | Por confirmar | ⚪ Sin verificar |
 
-La «X» indica la variante regional del modelo (por ejemplo, SCPH-5502). La revisión de la placa aparece serigrafiada en la propia PCB (por ejemplo, `PU-18` o `PU-20`).
+La «X» indica la variante regional del modelo (por ejemplo, SCPH-5502). No se ha confirmado aquí la equivalencia entre nomenclaturas como SCPH-100X y SCPH-10X: verifica siempre la revisión real de la placa. La revisión aparece serigrafiada en la propia PCB (por ejemplo, `PU-18` o `PU-20`).
 
 Si has probado la ReSound en otra revisión, abre un issue indicando modelo, placa, síntomas originales y resultado.
 
@@ -254,8 +251,7 @@ Las salidas **L** y **R** se sueldan a los puntos de audio indicados en el diagr
 > [!TIP]
 > Mantén los cables lo más cortos posible. SCK y BCK son señales de reloj: conviene usar cable fino, recorridos directos y, si el montaje queda lejos, acompañar las señales con masa o rutear SCK junto a GND. En instalaciones ruidosas puede ayudar una resistencia serie pequeña (por ejemplo, 22–100 Ω) cerca del origen de SCK.
 
-> [!IMPORTANT]
-> Retira las resistencias marcadas junto a los puntos L y R antes de probar la consola. Son las que aíslan el camino de audio del DAC original; si se dejan puestas, la señal queda mezclada o mal terminada. Guárdalas por si quieres revertir el mod.
+(Son las mismas resistencias marcadas en los diagramas; retíralas antes de energizar la consola y guárdalas por si quieres revertir el mod.)
 
 > [!CAUTION]
 > Antes de energizar, comprueba con el multímetro que no haya cortos entre 5 V, GND, SCK, BCK, DATA, LRCK, L y R.
@@ -273,7 +269,7 @@ Síntomas típicos: la consola no da video, da video pero sin sonido, o el audio
 
 1. **Confirma el diagnóstico** midiendo el riel de +5 V y revisando la temperatura del DAC.
 2. **Retira el DAC original**: AK4309AVM en PU-18, AK4309BM en PU-20.
-3. **Retira las resistencias marcadas** en el diagrama.
+3. **Retira las resistencias marcadas** en el diagrama (ver [La solución](#la-solución-resound)).
 4. **Limpia los pads** y comprueba que no hay puentes ni pistas levantadas.
 5. **Verifica el riel**: enciende la consola sin el DAC (con los pads libres de cortos) y comprueba que vuelve a ≈ 5 V y que hay video. Así confirmas que el DAC era el problema.
 6. **Cablea la ReSound** a las señales, alimentación y salidas L/R.
@@ -286,7 +282,7 @@ Síntomas típicos: la consola no da video, da video pero sin sonido, o el audio
 Si el DAC funciona y solo buscas mejorar la etapa de audio, se puede dejar montado.
 
 1. **Deja el DAC original** en la placa.
-2. **Retira las resistencias marcadas** en el diagrama.
+2. **Retira las resistencias marcadas** en el diagrama (ver [La solución](#la-solución-resound)).
 3. **Cablea la ReSound** tomando SCK, BCK, DATA y LRCK desde el lado de la fuente (el lado que viene de la SPU/CXD), no desde el lado de salida analógica del DAC.
 4. **Opcional:** corta la pista de **SCK** entre la toma de la ReSound y el pin 6 del AK4309 para dejar al DAC original inactivo. Sin SCK, el AK4309 no convierte audio (queda mudo) y deja de consumir por esa actividad. Haz este corte solo después de haber tomado la señal para la ReSound; la ReSound debe quedar conectada al lado de la fuente.
 
@@ -297,7 +293,7 @@ Si el DAC funciona y solo buscas mejorar la etapa de audio, se puede dejar monta
 
 1. Identifica la revisión de la placa (`PU-18`, `PU-20`…) y localiza el DAC.
 2. Diagnostica el riel de +5 V y decide si el DAC se retira o se deja.
-3. Retira las resistencias marcadas en el diagrama.
+3. Retira las resistencias marcadas en el diagrama (ver [La solución](#la-solución-resound)).
 4. Suelda SCK, BCK, DATA y LRCK.
 5. Suelda 5 V y GND.
 6. Suelda L y R a los puntos de audio o al MultiAV.
@@ -385,7 +381,7 @@ Si detectas otro comportamiento, abre un issue indicando modelo, revisión de pl
 
 ### ¿Funciona en cualquier PS1?
 
-Está probada en SCPH-550X (PU-18) y SCPH-700X (PU-20). En SCPH-5000 (PU-8) debería funcionar, pero no se ha probado. Consulta la [tabla de compatibilidad](#compatibilidad).
+Está probada en SCPH-550X (PU-18) y SCPH-700X (PU-20). El resto de modelos de la tabla aparecen como **sin verificar**: no hay pruebas confirmadas todavía. Antes de instalar, identifica la revisión real de la placa. Consulta la [tabla de compatibilidad](#compatibilidad).
 
 ### ¿Puedo dejar el DAC original montado?
 

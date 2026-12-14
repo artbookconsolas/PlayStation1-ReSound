@@ -20,6 +20,13 @@
 
 - Referencias a política/liberación de Gerbers.
 - Nota ambigua sobre usar dos DAC en simultáneo.
+- PU-8 del badge de placas probadas; modelos no probados pasan a estado "sin verificar".
+
+### Corregido
+
+- Compatibilidad aclarada: solo PU-18 y PU-20 figuran como probadas.
+- Referencia de pinout respaldada con datasheet del AK4309BM y verificación del AK4309AVM por el pinout del CXD en PU-18/PU-20.
+- Avisos de resistencias consolidados: una explicación en "La solución" y recordatorios en los pasos.
 
 ## [0.3.0] - 2026-12-13
 
