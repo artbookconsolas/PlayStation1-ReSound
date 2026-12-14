@@ -1,0 +1,38 @@
+# Changelog
+
+## [0.3.0] - 2026-12-13
+
+### Cambiado
+
+- README reestructurado siguiendo el estilo de los repos de Artbook Consolas: badges, resumen rápido, marco teórico y secciones de instalación.
+- Añadido el marco teórico del fallo del DAC y el diagnóstico por riel de +5 V.
+- Añadidos los pinouts de PU-18 (AK4309AVM) y PU-20 (AK4309BM).
+- Documentados los dos escenarios de instalación: DAC quemado y DAC en buen estado.
+- Aclarado que las resistencias a retirar se localizan por el diagrama, ya que la PCB de la PS1 no las identifica con una referencia.
+- Fotos y esquemas reorganizados en `imagenes/` y `Esquemas/`.
+
+### Eliminado
+
+- Carpeta `docs/` y documentos auxiliares, integrados en el README.
+
+## [0.2.0] - 2026-12-13
+
+### Añadido
+
+- Fotos del chip montado y de su instalación en SCPH-550X (PU-18) y SCPH-700X (PU-20), optimizadas para el repositorio.
+- Detalles técnicos: DAC PCM1781 y conexión por cableado a puntos de la placa.
+- Tabla de compatibilidad inicial.
+
+### Cambiado
+
+- README reorientado a la documentación de instalación.
+- Eliminadas las referencias a BOM, esquemático y compra.
+
+## [0.1.0] - 2026-12-13
+
+### Añadido
+
+- Estructura inicial del repositorio.
+- README con la misión del proyecto y la política de liberación de Gerbers.
+- Documentación base: instalación, compatibilidad, FAQ y hardware.
+- Carpeta de fotos preparada.
