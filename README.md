@@ -10,8 +10,6 @@
   <img src="https://img.shields.io/badge/plataforma-PlayStation%201-c8102e?style=flat-square" alt="Plataforma: PlayStation 1">
   <img src="https://img.shields.io/badge/placas-PU--8%20%7C%20PU--18%20%7C%20PU--20-1f6feb?style=flat-square" alt="Placas: PU-8, PU-18 y PU-20">
   <img src="https://img.shields.io/badge/DAC-PCM1781-2ea44f?style=flat-square" alt="DAC: PCM1781">
-  <img src="https://img.shields.io/badge/estado-prototipo%20validado-d29922?style=flat-square" alt="Estado: prototipo validado">
-  <img src="https://img.shields.io/badge/gerbers-0%2F30-lightgrey?style=flat-square" alt="Gerbers: 0 de 30">
 </p>
 
 Este repositorio reúne la documentación técnica de la **ReSound**, una placa que sustituye la función del DAC de audio original de la PlayStation 1 mediante un **PCM1781**. No es un reemplazo *drop-in*: se conecta con cables a puntos de la placa base.
@@ -63,7 +61,7 @@ El objetivo es doble: devolver el sonido a consolas con el DAC quemado y mejorar
 | **Alimentación** | 5 V y GND de la consola |
 | **Montaje** | Cableado a puntos de la placa base |
 | **Firmware** | No |
-| **Gerbers** | 🔒 No publicados (0 / 30) |
+| **Gerbers** | 🔒 No publicados |
 
 ### Lo que incluye este proyecto
 
@@ -164,7 +162,10 @@ El montaje depende del estado del DAC original:
 | Estado del DAC | Qué hacer |
 | :--- | :--- |
 | **Quemado** (riel bajo, muy caliente) | Retirarlo e instalar la ReSound |
-| **Bueno** (mejora) | Se puede dejar montado; retirar las resistencias indicadas |
+| **Bueno** (mejora) | Se puede dejar montado, Se corta señal SCK HACIA el DAC original (ni siquiera funcionara) o siguiendo la instalacion normal queda mudo |
+
+> [!NOTE]
+> Alguien podría tener los DAC 2 funcionando en simultaneo, refiriendo la salida del ReSound a otra salida.
 
 En ambos casos hay que retirar las **resistencias marcadas** en el diagrama.
 
@@ -195,9 +196,15 @@ El DAC original recibe cuatro señales de la SPU. La ReSound toma esas mismas se
 
 | Modelo | Placa | DAC original | Estado |
 | :--- | :---: | :---: | :--- |
+| SCPH-100X | PU-7 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
+| SCPH-3000 | PU-7 o PU-8 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
+| SCPH-3500 | PU-8 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
 | SCPH-5000 | PU-8 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
 | SCPH-550X | PU-18 | AK4309AVM | ✅ Probado |
 | SCPH-700X | PU-20 | AK4309BM | ✅ Probado |
+| SCPH-750X | PU-22 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
+| SCPH-900X | PU-23 | Por confirmar | 🟡 Teóricamente compatible, sin probar |
+| SCPH-10X | PM-41 o PM-41(2) | Por confirmar | 🟡 Teóricamente compatible, sin probar |
 
 La «X» indica la variante regional del modelo (por ejemplo, SCPH-5502). La revisión de la placa aparece serigrafiada en la propia PCB (por ejemplo, `PU-18` o `PU-20`).
 
@@ -232,6 +239,8 @@ Conecta cada señal al pad correspondiente de la ReSound. Además, la placa nece
 
 Las salidas **L** y **R** se sueldan a los puntos de audio indicados en el diagrama, o directamente a los pines de audio del conector **MultiAV**.
 
+Es de buena practica retirar las resistencias al lado de los puntos R y L, aislan el circuito del DAC (o lo que queda).
+
 > [!CAUTION]
 > Antes de energizar, comprueba con el multímetro que no haya cortos entre 5 V, GND, SCK, BCK, DATA, LRCK, L y R.
 
@@ -262,7 +271,7 @@ Si el DAC funciona y solo buscas mejorar la etapa de audio, se puede dejar monta
 
 1. **Deja el DAC original** en la placa.
 2. **Retira las resistencias marcadas** en el diagrama.
-3. **Opcional:** si te preocupa el consumo, corta la pista de **SCK** que llega al pin 6 del DAC original. Sin reloj, el AK4309 no convierte nada.
+3. **Opcional:** si te preocupa el consumo, corta la pista de **SCK** que llega al pin 6 del DAC original. Sin reloj, el DAC orginal no convierte nada.
 4. **Cablea la ReSound** a las señales, alimentación y salidas L/R.
 
 > [!WARNING]
@@ -326,12 +335,6 @@ Si el DAC funciona y solo buscas mejorar la etapa de audio, se puede dejar monta
 | Diseño del PCB | ✅ |
 | Prototipo montado | ✅ |
 | Pruebas en consola | ✅ PU-18 y PU-20 |
-| Primera tanda de producción | 🚧 En preparación |
-| Liberación de Gerbers | 🔒 0 / 30 vendidas |
-
-Este repositorio **no incluye Gerbers** ni archivos de fabricación. Cuando se hayan vendido **30 unidades montadas**, los Gerbers se publicarán aquí y el contador se actualizará.
-
-Tampoco se publican BOM, esquemático ni archivos de diseño del PCB. Por favor, no adjuntes Gerbers en issues ni en pull requests.
 
 ---
 
@@ -356,10 +359,6 @@ No. La ReSound es un circuito de conversión basado en el PCM1781, sin firmware.
 ### ¿Puedo soldar L y R directamente al MultiAV?
 
 Sí. También puedes soldarlas a los puntos de audio indicados en el diagrama.
-
-### ¿Dónde están los Gerbers?
-
-Todavía no son públicos. Se liberarán cuando se vendan 30 unidades montadas.
 
 ---
 
